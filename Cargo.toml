@@ -1,11 +1,11 @@
 [workspace]
 resolver = "2"
-members = ["crates/unison-dsp"]
+members = ["crates/unison-dsp", "crates/unison-engine"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.80"
+rust-version = "1.82"
 license = "MIT"
 authors = ["Ahcene Rayan Abdoun"]
 repository = "https://github.com/AlphAbdoun/unison"
