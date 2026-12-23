@@ -46,7 +46,11 @@ pub struct DelayController {
     filtered: Option<f64>,
     integral: f64,
     speed: f64,
+    drift: f64,
 }
+
+/// Time constant of the drift estimate shown to the listener, in seconds.
+const DRIFT_SMOOTHING: f64 = 15.0;
 
 impl DelayController {
     /// `source_rate` converts resync amounts to frames.
@@ -57,6 +61,7 @@ impl DelayController {
             filtered: None,
             integral: 0.0,
             speed: 1.0,
+            drift: 0.0,
         }
     }
 
@@ -69,15 +74,17 @@ impl DelayController {
         self.filtered.unwrap_or(0.0)
     }
 
-    /// Estimated clock drift between source and sink, in ppm.
+    /// Estimated clock drift between source and sink, in ppm: the long-term average of the speed
+    /// correction, which in steady state is exactly the rate mismatch being cancelled.
     pub fn drift_ppm(&self) -> f64 {
-        self.config.ki * self.integral * 1e6
+        self.drift * 1e6
     }
 
     pub fn reset(&mut self) {
         self.filtered = None;
         self.integral = 0.0;
         self.speed = 1.0;
+        self.drift = 0.0;
     }
 
     /// Feeds one measurement taken `dt` seconds after the previous one.
@@ -103,6 +110,7 @@ impl DelayController {
         let correction = (self.config.kp * filtered + self.config.ki * self.integral)
             .clamp(-self.config.max_correction, self.config.max_correction);
         self.speed = 1.0 + correction;
+        self.drift += (correction - self.drift) * (dt / DRIFT_SMOOTHING).min(1.0);
         Adjustment::Track { speed: self.speed }
     }
 }
@@ -162,7 +170,7 @@ mod tests {
 
     #[test]
     fn converges_and_cancels_drift() {
-        let (plant, ctl) = simulate(150e-6, 0.02, 0.25, 120.0);
+        let (plant, ctl) = simulate(150e-6, 0.02, 0.25, 180.0);
         assert!((plant.delay - 0.25).abs() < 0.0003, "delay {}", plant.delay);
         assert!(
             (ctl.drift_ppm() - 150.0).abs() < 15.0,
@@ -173,7 +181,7 @@ mod tests {
 
     #[test]
     fn handles_negative_drift() {
-        let (plant, ctl) = simulate(-180e-6, 0.12, 0.11, 120.0);
+        let (plant, ctl) = simulate(-180e-6, 0.12, 0.11, 180.0);
         assert!((plant.delay - 0.11).abs() < 0.0003);
         assert!((ctl.drift_ppm() + 180.0).abs() < 15.0);
     }
