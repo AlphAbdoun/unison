@@ -1,0 +1,15 @@
+[package]
+name = "unison-dsp"
+description = "Real-time signal processing for multi-output audio alignment"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+rustfft.workspace = true
+
+[lints]
+workspace = true

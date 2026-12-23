@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/unison-dsp", "crates/unison-engine", "apps/desktop/src-tauri"]
+members = ["crates/unison-dsp"]
 
 [workspace.package]
 version = "0.1.0"
