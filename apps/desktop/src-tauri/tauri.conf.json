@@ -32,7 +32,7 @@
     "targets": ["nsis", "msi"],
     "publisher": "Ahcene Rayan Abdoun",
     "copyright": "Copyright (c) 2026 Ahcene Rayan Abdoun",
-    "category": "AudioVideo",
+    "category": "Music",
     "shortDescription": "Listen together on several headphones",
     "longDescription": "Unison plays everything your PC plays on several wired, USB and Bluetooth headphones at once, aligned so every listener hears the same moment.",
     "icon": [
