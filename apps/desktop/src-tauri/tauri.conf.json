@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Unison",
+  "version": "0.1.0",
+  "identifier": "dz.abdoun.unison",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Unison",
+        "width": 1240,
+        "height": 820,
+        "minWidth": 980,
+        "minHeight": 660,
+        "theme": "Dark",
+        "backgroundColor": "#0b0d14",
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "Ahcene Rayan Abdoun",
+    "copyright": "Copyright (c) 2026 Ahcene Rayan Abdoun",
+    "category": "AudioVideo",
+    "shortDescription": "Listen together on several headphones",
+    "longDescription": "Unison plays everything your PC plays on several wired, USB and Bluetooth headphones at once, aligned so every listener hears the same moment.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}
