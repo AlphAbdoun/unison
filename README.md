@@ -109,7 +109,7 @@ On Linux and macOS, or with `UNISON_BACKEND=sim` on Windows, the app runs in **d
 ## Verification status
 
 - Verified automatically: 40 DSP tests (resampler above 80 dB SNR, drift cancellation, GCC-PHAT within 0.2 ms through a coloured echoic path), and end-to-end engine tests on simulated devices with real threads and clocks drifting from -70 to +55 ppm, where wired, USB and two Bluetooth outputs are heard within 1 ms of each other and recover from unplugging.
-- Compiled and linted for Windows; CI builds the installers on a Windows runner.
+- Built and tested on Windows by CI: the same 70 engine tests pass on the GitHub Windows runner, which also produces the NSIS and MSI installers (about 5 MB together, downloadable from each CI run).
 - Not yet verified on real Bluetooth hardware. The acoustic calibration, MMCSS scheduling and the behaviour of specific Bluetooth radios with several headsets need a first session on a real PC.
 
 ## License
