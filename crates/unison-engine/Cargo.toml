@@ -15,7 +15,6 @@ parking_lot.workspace = true
 rtrb.workspace = true
 serde.workspace = true
 thiserror.workspace = true
-tracing.workspace = true
 ts-rs.workspace = true
 
 [target.'cfg(windows)'.dependencies.windows]
@@ -37,6 +36,7 @@ features = [
 ]
 
 [target.'cfg(windows)'.dependencies]
+tracing.workspace = true
 windows-core = "0.61"
 
 [dev-dependencies]

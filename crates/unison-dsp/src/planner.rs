@@ -213,7 +213,7 @@ mod tests {
     fn empty_plan() {
         let mut p = Planner::new(PlannerConfig::default());
         let plan = p.plan(&[]);
-        assert!(plan.targets.is_empty());
+        assert_eq!(plan.targets.len(), 0);
         assert_eq!(plan.bottleneck, None);
     }
 }
